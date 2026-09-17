@@ -83,7 +83,7 @@ vp dev
 
 ### Offline dev mode
 
-For rapid local work and e2e / agent-browser runs, set a single flag to replace
+For rapid local work and e2e / browser-automation runs, set a single flag to replace
 every behind-auth external system (the LLM provider, GitHub, and Voyage) with
 deterministic offline fakes — no API keys, no PAT, no network:
 

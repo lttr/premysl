@@ -4,7 +4,7 @@ import type { LanguageModel } from "ai"
 import type { AvailableRepo } from "./github"
 
 // Offline fakes for the external systems that sit behind auth, so e2e /
-// agent-browser runs exercise the full behind-auth surface without hitting the
+// Browser-driven runs exercise the full behind-auth surface without hitting the
 // LLM provider (and, later, Voyage and GitHub) — deterministically and for free.
 //
 // Fails closed, like the test-login endpoint: only active when NUXT_FAKE_EXTERNALS

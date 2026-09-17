@@ -2,7 +2,7 @@ import { db, schema } from "hub:db"
 import { eq } from "drizzle-orm"
 
 // Test-only login: mints a session WITHOUT the GitHub OAuth round-trip so e2e /
-// agent-browser runs can exercise behind-auth functionality without a real
+// Browser-driven runs can exercise behind-auth functionality without a real
 // account. Fails closed: only available when NUXT_ALLOW_TEST_LOGIN is "1" and
 // never in production. Never wire this into the UI.
 //
