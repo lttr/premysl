@@ -321,8 +321,12 @@ async function extractMarkdown(tarball: Buffer, destDir: string): Promise<string
   const ex = extract()
   const gunzip = createGunzip()
   const src = Readable.from(tarball)
-  src.on("error", (error: Error) => ex.destroy(error))
-  gunzip.on("error", (error: Error) => ex.destroy(error))
+  src.on("error", (error: Error) => {
+    ex.destroy(error)
+  })
+  gunzip.on("error", (error: Error) => {
+    ex.destroy(error)
+  })
   src.pipe(gunzip).pipe(ex)
 
   const relPaths: string[] = []
