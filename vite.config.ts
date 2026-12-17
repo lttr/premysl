@@ -12,47 +12,9 @@ const ignorePatterns = [
   "pnpm-lock.yaml",
 ]
 
-// Generated artifacts excluded from cache-input tracking.
-const srcInput = [
-  { auto: true },
-  "!**/.nuxt/**",
-  "!**/.output/**",
-  "!**/node_modules/.cache/**",
-  "!**/node_modules/.vite/**",
-  "!**/*.tsbuildinfo",
-]
-
 export default defineConfig({
   staged: {
     "*": "vp check --fix",
-  },
-  run: {
-    cache: {
-      // Disabled in CI because vite-plus script-cache tracing makes the
-      // Coolify build step hang until it times out.
-      scripts: process.env.CI !== "true",
-    },
-    tasks: {
-      // Tools run directly (not via nested `vp run -r`) so the cached unit is
-      // the leaf command and `srcInput` applies to it.
-      "verify:check": { command: "vp check", cache: { input: srcInput } },
-      "verify:lint": { command: "eslint .", cache: { input: srcInput } },
-      "verify:typecheck": { command: "nuxt typecheck", cache: { input: srcInput } },
-      "verify:fallow": { command: "fallow dead-code", cache: { input: srcInput } },
-      // verify:smoke is intentionally omitted — booting the app needs runtime
-      // secrets; nuxt build validates the production bundle instead.
-      "verify:build": { command: "nuxt build", cache: { input: srcInput } },
-      "verify:all": {
-        command: "echo verify done",
-        dependsOn: [
-          "verify:check",
-          "verify:lint",
-          "verify:typecheck",
-          "verify:fallow",
-          "verify:build",
-        ],
-      },
-    },
   },
   lint: {
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
