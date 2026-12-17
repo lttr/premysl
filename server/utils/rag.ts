@@ -1,3 +1,4 @@
+import type { RepoSearchOutput, RepoSearchSnippet } from "#shared/utils/tools/repo-search"
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 import { db } from "hub:db"

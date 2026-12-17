@@ -1,3 +1,4 @@
+import { isRetrievalMode } from "#shared/utils/retrieval-mode"
 import type { UIMessage } from "ai"
 import { db, schema } from "hub:db"
 import { z } from "zod"

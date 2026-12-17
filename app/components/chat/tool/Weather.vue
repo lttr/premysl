@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { WeatherUIToolInvocation } from "#shared/utils/tools/weather"
 const props = defineProps<{
   invocation: WeatherUIToolInvocation
 }>()

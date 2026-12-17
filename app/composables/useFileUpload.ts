@@ -1,3 +1,5 @@
+import { FILE_UPLOAD_CONFIG } from "#shared/utils/file"
+import type { FileWithStatus } from "#shared/utils/file"
 interface BlobResult {
   pathname: string
   url?: string
@@ -22,17 +24,6 @@ function useLoggedIn(): () => boolean {
   }
 }
 
-function fileToInput(file: File): HTMLInputElement {
-  const dataTransfer = new DataTransfer()
-  dataTransfer.items.add(file)
-
-  const input = document.createElement("input")
-  input.type = "file"
-  input.files = dataTransfer.files
-
-  return input
-}
-
 function extractErrorMessage(error: unknown): string {
   if (error !== null && typeof error === "object") {
     const data = (error as { data?: unknown }).data
@@ -51,7 +42,7 @@ interface UploadAttachment {
   url: string
 }
 
-export interface UseFileUploadWithStatus {
+interface UseFileUploadWithStatus {
   dropzoneRef: Ref<HTMLDivElement | undefined>
   dragging: Ref<boolean>
   open: () => void
@@ -72,7 +63,7 @@ function isBlobResult(value: unknown): value is BlobResult {
   )
 }
 
-type UploadFn = (input: HTMLInputElement) => Promise<unknown>
+type UploadFn = (file: File) => Promise<unknown>
 
 // Uploads each file and patches its entry in `files` with the result/error.
 function createUploadRunner(
@@ -88,8 +79,7 @@ function createUploadRunner(
     if (!current) return
 
     try {
-      const input = fileToInput(fileWithStatus.file)
-      const response: unknown = await upload(input)
+      const response: unknown = await upload(fileWithStatus.file)
       const candidate: unknown = Array.isArray(response) ? response[0] : response
 
       if (!isBlobResult(candidate)) {
@@ -150,9 +140,11 @@ export function useFileUploadWithStatus(chatId: string): UseFileUploadWithStatus
   const toast = useToast()
   const isLoggedIn = useLoggedIn()
 
-  const upload: UploadFn = useUpload(`/api/upload/${chatId}`, {
-    method: "PUT",
-  })
+  const upload: UploadFn = async (file) => {
+    const body = new FormData()
+    body.append("files", file)
+    return $fetch(`/api/upload/${chatId}`, { method: "PUT", body })
+  }
 
   const uploadOne = createUploadRunner(files, upload, toast)
 

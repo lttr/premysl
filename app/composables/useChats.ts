@@ -1,7 +1,7 @@
 import { isToday, isYesterday, subMonths } from "date-fns"
 import type { RetrievalMode } from "#shared/utils/retrieval-mode"
 
-export interface UIChat {
+interface UIChat {
   id: string
   label: string
   icon: string
@@ -9,7 +9,7 @@ export interface UIChat {
   retrievalMode: RetrievalMode
 }
 
-export interface ChatGroup {
+interface ChatGroup {
   id: string
   label: string
   items: UIChat[]

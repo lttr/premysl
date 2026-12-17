@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import ChatFilePreview from "~/components/chat/FilePreview.vue"
+import type { FileWithStatus } from "#shared/utils/file"
 defineProps<{
   files: FileWithStatus[]
 }>()

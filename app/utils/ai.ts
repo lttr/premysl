@@ -1,3 +1,4 @@
+import { sourceToInlineMdc } from "~/utils/tool"
 import type { UIMessage } from "ai"
 import { isTextUIPart } from "ai"
 

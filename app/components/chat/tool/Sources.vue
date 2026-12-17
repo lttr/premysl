@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { Source } from "~/utils/tool"
+import { getDomain, getFaviconUrl } from "~/utils/url"
 defineProps<{
   sources: Source[]
 }>()

@@ -1,19 +1,15 @@
 {
   "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
-  // Nuxt registers these dirs by convention (plugins, Nitro server routes, app
-  // entry) AND auto-imports components/composables/utils, so each is a
-  // reachability root; fallow's Nuxt plugin covers pages, layouts and middleware.
+  // Nuxt registers these by convention (plugins, Nitro server routes, app
+  // entry); fallow's Nuxt plugin covers pages, layouts and middleware. Own
+  // components, composables and utils are imported explicitly.
   "entry": [
     "nuxt.config.ts",
     "app.config.ts",
     "app/app.vue",
     "app/error.vue",
     "app/plugins/**/*.ts",
-    "app/components/**/*.vue",
-    "app/composables/**/*.ts",
-    "app/utils/**/*.ts",
     "server/**/*.ts",
-    "shared/**/*.{ts,d.ts}",
   ],
   // Type-only global augmentation, picked up by tsconfig, never shipped.
   "supportEntry": ["reset.d.ts"],

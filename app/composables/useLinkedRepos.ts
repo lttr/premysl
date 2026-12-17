@@ -1,4 +1,6 @@
-import { LazyModalConfirm } from "#components"
+import type { LinkedRepo } from "#shared/utils/repos"
+
+const ModalConfirm = defineAsyncComponent(async () => import("~/components/ModalConfirm.vue"))
 
 interface Deps {
   data: Ref<LinkedRepo[]>
@@ -84,7 +86,7 @@ export function useLinkedRepos(): {
 } {
   const toast = useToast()
   const overlay = useOverlay()
-  const unlinkModal = overlay.create(LazyModalConfirm, {
+  const unlinkModal = overlay.create(ModalConfirm, {
     props: {
       title: "Unlink repository",
       description:

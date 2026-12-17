@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useChatActions } from "~/composables/useChatActions"
 import type { DropdownMenuItem } from "@nuxt/ui"
 
 const props = defineProps<{

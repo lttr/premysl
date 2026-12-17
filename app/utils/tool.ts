@@ -1,3 +1,4 @@
+import { getDomain, getFaviconUrl } from "~/utils/url"
 import type { getToolName } from "ai"
 
 export interface Source {

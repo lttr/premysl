@@ -2,7 +2,7 @@
 // the chat's life and orthogonal to the model key. Single source of truth for
 // the two modes, their UI presentation, and the API-boundary validator.
 
-export const RETRIEVAL_MODES = ["grep", "rag"] as const
+const RETRIEVAL_MODES = ["grep", "rag"] as const
 
 export type RetrievalMode = (typeof RETRIEVAL_MODES)[number]
 

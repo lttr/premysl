@@ -1,3 +1,13 @@
+import { MODELS, TITLE_MODEL, isModelKey } from "#shared/utils/models"
+import type { RetrievalMode } from "#shared/utils/retrieval-mode"
+import { chartTool } from "#shared/utils/tools/chart"
+import { REPO_RAG_DESCRIPTION } from "#shared/utils/tools/repo-rag"
+import {
+  REPO_SEARCH_DESCRIPTION,
+  repoSearchInputSchema,
+  repoSearchOutputSchema,
+} from "#shared/utils/tools/repo-search"
+import { weatherTool } from "#shared/utils/tools/weather"
 import type { UIMessage } from "ai"
 import {
   convertToModelMessages,

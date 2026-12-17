@@ -1,3 +1,4 @@
+import type { LinkedRepo } from "#shared/utils/repos"
 import type { linkedRepositories } from "hub:db:schema"
 
 // Shape a linked-repository row for the client, dropping the server-only

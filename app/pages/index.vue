@@ -1,4 +1,12 @@
 <script setup lang="ts">
+import ChatFileUploadButton from "~/components/chat/FileUploadButton.vue"
+import ChatFiles from "~/components/chat/Files.vue"
+import DragDropOverlay from "~/components/drag-drop/Overlay.vue"
+import ModelSelect from "~/components/ModelSelect.vue"
+import Navbar from "~/components/Navbar.vue"
+import RetrievalSelect from "~/components/RetrievalSelect.vue"
+import { useFileUploadWithStatus } from "~/composables/useFileUpload"
+import { useRetrievalMode } from "~/composables/useRetrievalMode"
 const input = ref("")
 const loading = ref(false)
 const chatId = crypto.randomUUID()

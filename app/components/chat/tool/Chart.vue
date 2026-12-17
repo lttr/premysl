@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ChartUIToolInvocation } from "#shared/utils/tools/chart"
 const props = defineProps<{
   invocation: ChartUIToolInvocation
 }>()

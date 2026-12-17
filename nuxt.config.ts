@@ -28,6 +28,10 @@ export default defineNuxtConfig({
     "nuxt-charts",
   ],
 
+  // Own code is imported explicitly; Vue, Nuxt and module APIs stay auto-imported.
+  imports: { scan: false },
+  components: { dirs: [] },
+
   devServer: {
     port: 5040,
   },

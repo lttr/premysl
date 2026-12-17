@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLinkedRepos } from "~/composables/useLinkedRepos"
 import type { CommandPaletteItem } from "@nuxt/ui"
 
 defineEmits<{ close: [boolean] }>()

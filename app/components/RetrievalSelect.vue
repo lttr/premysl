@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import RetrievalDot from "~/components/RetrievalDot.vue"
+import { useRetrievalMode } from "~/composables/useRetrievalMode"
 // Retrieval-mode picker for a NEW chat (index page). Sits next to the model
 // picker but is a separate choice, so retrieval method and model vary
 // independently. Defaults to grep; the choice is fixed once the chat starts.

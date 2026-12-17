@@ -23,7 +23,7 @@ export const MODELS = {
   // gpt: { label: "GPT-5 Nano", provider: "openai", modelId: "gpt-5-nano", icon: "i-simple-icons-openai" },
 } as const
 
-export type ModelKey = keyof typeof MODELS
+type ModelKey = keyof typeof MODELS
 
 export function isModelKey(key: string): key is ModelKey {
   return key in MODELS

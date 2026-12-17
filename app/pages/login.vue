@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Logo from "~/components/Logo.vue"
 definePageMeta({ layout: false })
 
 const route = useRoute()

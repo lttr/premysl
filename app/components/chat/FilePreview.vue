@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { getFileIcon, removeRandomSuffix } from "#shared/utils/file"
 import type { AvatarProps } from "@nuxt/ui"
 import { AnimatePresence, Motion } from "motion-v"
 

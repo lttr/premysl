@@ -1,7 +1,15 @@
 <script setup lang="ts">
+import Logo from "~/components/Logo.vue"
+import RetrievalDot from "~/components/RetrievalDot.vue"
+import UserMenu from "~/components/UserMenu.vue"
+import type { RetrievalMode } from "#shared/utils/retrieval-mode"
+import { useChatActions } from "~/composables/useChatActions"
+import { useChats } from "~/composables/useChats"
+import { useLinkedRepos } from "~/composables/useLinkedRepos"
 import type { DropdownMenuItem } from "@nuxt/ui"
 import { formatDistanceToNow } from "date-fns"
-import { LazyRepoPicker } from "#components"
+
+const RepoPicker = defineAsyncComponent(async () => import("~/components/RepoPicker.vue"))
 
 const { loggedIn, openInPopup } = useUserSession()
 const {
@@ -44,7 +52,7 @@ watch(loggedIn, () => {
 const { groups } = useChats(chats)
 
 const overlay = useOverlay()
-const repoPicker = overlay.create(LazyRepoPicker)
+const repoPicker = overlay.create(RepoPicker)
 const { repos: linkedRepos, refreshing, unlinkRepo, refreshRepo } = useLinkedRepos()
 
 function repoFreshness(date: string): string {

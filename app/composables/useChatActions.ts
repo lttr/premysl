@@ -1,4 +1,5 @@
-import { LazyModalConfirm, LazyModalRename } from "#components"
+const ModalConfirm = defineAsyncComponent(async () => import("~/components/ModalConfirm.vue"))
+const ModalRename = defineAsyncComponent(async () => import("~/components/ModalRename.vue"))
 
 interface ChatListItem {
   id: string
@@ -113,8 +114,8 @@ export function useChatActions(): {
   const toast = useToast()
   const overlay = useOverlay()
 
-  const renameModal = overlay.create(LazyModalRename)
-  const deleteModal = overlay.create(LazyModalConfirm, {
+  const renameModal = overlay.create(ModalRename)
+  const deleteModal = overlay.create(ModalConfirm, {
     props: {
       title: "Delete chat",
       description: "Are you sure you want to delete this chat? This cannot be undone.",

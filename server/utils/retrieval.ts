@@ -1,3 +1,4 @@
+import type { RepoSearchOutput, RepoSearchSnippet } from "#shared/utils/tools/repo-search"
 import { execFile } from "node:child_process"
 import { readFile, stat } from "node:fs/promises"
 import { relative, sep } from "node:path"

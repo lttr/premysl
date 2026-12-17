@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useModels } from "~/composables/useModels"
 const { model, models } = useModels()
 </script>
 

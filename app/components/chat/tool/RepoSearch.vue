@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { RepoSearchUIToolInvocation } from "#shared/utils/tools/repo-search"
 import { isToolStreaming } from "@nuxt/ui/utils/ai"
 
 const props = defineProps<{

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import RetrievalDot from "~/components/RetrievalDot.vue"
 import type { RetrievalMode } from "#shared/utils/retrieval-mode"
 import { RETRIEVAL_MODE_META } from "#shared/utils/retrieval-mode"
 
