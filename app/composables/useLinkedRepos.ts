@@ -25,22 +25,25 @@ async function awaitModalResult(instance: { result: unknown }): Promise<unknown>
   return instance.result
 }
 
-function notifyError(toast: Deps["toast"], description: string): void {
-  toast.add({ description, icon: "i-lucide-alert-circle", color: "error" })
+function errorToast(description: string) {
+  return { description, icon: "i-lucide-alert-circle", color: "error" as const }
 }
 
 async function linkRepo(deps: Deps, fullName: string): Promise<void> {
   if (deps.linking.value.has(fullName) || deps.linkedFullNames.value.has(fullName)) return
   setBusy(deps.linking, fullName, true)
   try {
-    const row = await $fetch<LinkedRepo>("/api/repos/linked", {
-      method: "POST",
-      body: { fullName },
-    })
+    const row = await deps.toast.promise(
+      $fetch<LinkedRepo>("/api/repos/linked", { method: "POST", body: { fullName } }),
+      {
+        loading: `Linking ${fullName}`,
+        success: { title: "Repository linked", icon: "i-lucide-link" },
+        error: errorToast("Failed to link repository"),
+      },
+    )
     deps.data.value = [row, ...deps.data.value]
-    deps.toast.add({ title: "Repository linked", icon: "i-lucide-link" })
   } catch {
-    notifyError(deps.toast, "Failed to link repository")
+    // The toast reports the failure.
   } finally {
     setBusy(deps.linking, fullName, false)
   }
@@ -54,7 +57,7 @@ async function unlinkRepo(deps: Deps, id: string): Promise<void> {
     deps.data.value = deps.data.value.filter((r) => r.id !== id)
     deps.toast.add({ title: "Repository unlinked", icon: "i-lucide-unlink" })
   } catch {
-    notifyError(deps.toast, "Failed to unlink repository")
+    deps.toast.add(errorToast("Failed to unlink repository"))
   }
 }
 
@@ -62,13 +65,17 @@ async function refreshRepo(deps: Deps, id: string): Promise<void> {
   if (deps.refreshing.value.has(id)) return
   setBusy(deps.refreshing, id, true)
   try {
-    const row = await $fetch<LinkedRepo>(`/api/repos/linked/${id}/refresh`, {
-      method: "POST",
-    })
+    const row = await deps.toast.promise(
+      $fetch<LinkedRepo>(`/api/repos/linked/${id}/refresh`, { method: "POST" }),
+      {
+        loading: "Refreshing snapshot",
+        success: { title: "Snapshot refreshed", icon: "i-lucide-refresh-cw" },
+        error: errorToast("Failed to refresh snapshot"),
+      },
+    )
     deps.data.value = deps.data.value.map((r) => (r.id === id ? row : r))
-    deps.toast.add({ title: "Snapshot refreshed", icon: "i-lucide-refresh-cw" })
   } catch {
-    notifyError(deps.toast, "Failed to refresh snapshot")
+    // The toast reports the failure.
   } finally {
     setBusy(deps.refreshing, id, false)
   }
