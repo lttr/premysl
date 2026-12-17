@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schema.railpack.com",
+  "steps": {
+    "build": {
+      "variables": {
+        "NODE_OPTIONS": "--max-old-space-size=4096"
+      }
+    }
+  },
+  "deploy": {
+    "startCommand": "pnpm exec nuxt db migrate && node .output/server/index.mjs"
+  }
+}

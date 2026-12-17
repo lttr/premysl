@@ -34,8 +34,8 @@ pnpm db:migrate
 > [!NOTE]
 > In production the database is a local SQLite file at `.data/db/sqlite.db`
 > (NuxtHub's libsql driver). Mount `.data` on a persistent volume so it survives
-> redeploys; migrations are applied automatically on container start (see the
-> `[start]` command in `nixpacks.toml`).
+> redeploys; migrations are applied automatically on container start (see
+> `deploy.startCommand` in `railpack.json`).
 
 ### AI integration
 
@@ -140,8 +140,10 @@ pnpm preview
 
 ### Deployment
 
-Deploys to [Coolify](https://coolify.io) via Nixpacks (`nixpacks.toml`,
-Node 26, port 3000). Pushes to `main` auto-deploy through the configured
+Deploys to [Coolify](https://coolify.io), built with Railpack (port 3000).
+Railpack takes Node from `.node-version` and pnpm from `packageManager`.
+`railpack.json` raises the build's heap limit (`nuxt build` needs more than
+Node's default) and migrates the database before the server starts. Pushes to `main` auto-deploy through the configured
 GitHub App. The app needs runtime secrets to boot: `NUXT_APP_SECRET`,
 GitHub OAuth credentials, and AI provider keys. The database is a local SQLite
 file on the mounted `.data` volume — no database URL or token required.

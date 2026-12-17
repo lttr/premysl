@@ -48,4 +48,4 @@ Custom tools in `shared/utils/tools/`, rendered by `app/components/chat/tool/`.
 ## Notes
 
 - Server imports NuxtHub virtual modules (`hub:db`); fallow/tsc can't resolve them — `nuxt build`/`typecheck` are the real check.
-- Deploys to Coolify via Nixpacks; push to `main` auto-deploys. See `coolify-deploy` memory.
+- Deploys to Coolify, built with Railpack (`railpack.json`); push to `main` auto-deploys. See `coolify-deploy` memory.
