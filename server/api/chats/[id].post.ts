@@ -16,8 +16,9 @@ import {
   createUIMessageStreamResponse,
   generateText,
   smoothStream,
-  stepCountIs,
+  isStepCount,
   streamText,
+  toUIMessageStream,
   tool,
 } from "ai"
 import { db, schema } from "hub:db"
@@ -101,7 +102,6 @@ const PROVIDER_OPTIONS = {
   } satisfies GoogleLanguageModelOptions,
   openai: {
     reasoningEffort: "low",
-    reasoningSummary: "detailed",
   } satisfies OpenAILanguageModelResponsesOptions,
 }
 
@@ -114,7 +114,7 @@ async function ensureTitle(
   if (!needsTitle(title)) return
   const { text } = await generateText({
     model: resolveModel(TITLE_MODEL),
-    system: `You are a title generator for a chat:
+    instructions: `You are a title generator for a chat:
         - Generate a short title based on the first user's message
         - The title should be less than 30 characters long
         - The title should be a summary of the user's message
@@ -217,14 +217,15 @@ export default defineEventHandler(async (event) => {
 
   const stream = createUIMessageStream({
     execute: async ({ writer }) => {
+      const tools = buildTools(provider, userId, chat.retrievalMode)
       const result = streamText({
         abortSignal,
         model: resolveModel(model),
-        system: buildSystemPrompt(username, chat.retrievalMode),
+        instructions: buildSystemPrompt(username, chat.retrievalMode),
         messages: await convertToModelMessages(messages),
-        tools: buildTools(provider, userId, chat.retrievalMode),
+        tools,
         providerOptions: PROVIDER_OPTIONS,
-        stopWhen: stepCountIs(5),
+        stopWhen: isStepCount(5),
         experimental_transform: smoothStream(),
       })
 
@@ -237,13 +238,15 @@ export default defineEventHandler(async (event) => {
       }
 
       writer.merge(
-        result.toUIMessageStream({
+        toUIMessageStream({
+          stream: result.stream,
+          tools,
           sendSources: true,
           sendReasoning: true,
         }),
       )
     },
-    onFinish: async ({ messages: finishedMessages }) => {
+    onEnd: async ({ messages: finishedMessages }) => {
       await persistMessages(chat.id, finishedMessages)
     },
   })

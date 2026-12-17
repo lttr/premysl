@@ -16,10 +16,10 @@
     "prepare": "vp config"
   },
   "dependencies": {
-    "@ai-sdk/anthropic": "^3.0.78",
-    "@ai-sdk/google": "^3.0.75",
-    "@ai-sdk/openai": "^3.0.64",
-    "@ai-sdk/vue": "^3.0.185",
+    "@ai-sdk/anthropic": "^4.0.122",
+    "@ai-sdk/google": "^4.0.142",
+    "@ai-sdk/openai": "^4.0.137",
+    "@ai-sdk/vue": "^4.0.198",
     "@comark/nuxt": "^0.3.1",
     "@iconify-json/logos": "^1.2.21",
     "@iconify-json/lucide": "^1.2.167",
@@ -30,7 +30,7 @@
     "@shikijs/langs": "^4.6.1",
     "@vscode/ripgrep": "^1.18.0",
     "@vueuse/core": "^15.1.0",
-    "ai": "^6.0.185",
+    "ai": "^7.1.8",
     "date-fns": "^4.4.0",
     "drizzle-orm": "^0.45.4",
     "motion-v": "^2.14.1",

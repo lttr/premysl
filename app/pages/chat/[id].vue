@@ -14,7 +14,7 @@ import Navbar from "~/components/Navbar.vue"
 import RetrievalBadge from "~/components/RetrievalBadge.vue"
 import { useFileUploadWithStatus } from "~/composables/useFileUpload"
 import { useModels } from "~/composables/useModels"
-import { Chat } from "@ai-sdk/vue"
+import { useChat } from "@ai-sdk/vue"
 import { DefaultChatTransport } from "ai"
 import type { UIMessage } from "ai"
 
@@ -47,44 +47,47 @@ const { data: votes } = await useLazyFetch(`/api/chats/${route.params.id}/votes`
 
 const input = ref("")
 
-const chat = new Chat({
-  id: data.value?.id,
-  messages: data.value?.messages.map((message) => ({ ...message, parts: message.parts ?? [] })),
-  transport: new DefaultChatTransport({
-    api: `/api/chats/${data.value?.id}`,
-    body: {
-      model: model.value,
+// reactive() unwraps the composable's refs, so `chat.messages` reads like a field.
+const chat = reactive(
+  useChat({
+    id: data.value?.id,
+    messages: data.value?.messages.map((message) => ({ ...message, parts: message.parts ?? [] })),
+    transport: new DefaultChatTransport({
+      api: `/api/chats/${data.value?.id}`,
+      body: {
+        model: model.value,
+      },
+    }),
+    onData: async (dataPart) => {
+      if (dataPart.type === "data-chat-title") {
+        await refreshNuxtData("chats")
+        const chatsCache = useNuxtData<{ id: string; label: string }[]>("chats")
+        const updated = chatsCache.data.value?.find((c) => c.id === data.value?.id)
+        if (updated && updated.label !== "Untitled") {
+          title.value = updated.label
+        }
+      }
+    },
+    onError(error) {
+      let message = error.message
+      if (typeof message === "string" && message[0] === "{") {
+        try {
+          const parsed = JSON.parse(message) as { message?: string }
+          message = parsed.message || message
+        } catch {
+          // keep original message on malformed JSON
+        }
+      }
+
+      toast.add({
+        description: message,
+        icon: "i-lucide-alert-circle",
+        color: "error",
+        duration: 0,
+      })
     },
   }),
-  onData: async (dataPart) => {
-    if (dataPart.type === "data-chat-title") {
-      await refreshNuxtData("chats")
-      const chatsCache = useNuxtData<{ id: string; label: string }[]>("chats")
-      const updated = chatsCache.data.value?.find((c) => c.id === data.value?.id)
-      if (updated && updated.label !== "Untitled") {
-        title.value = updated.label
-      }
-    }
-  },
-  onError(error) {
-    let message = error.message
-    if (typeof message === "string" && message[0] === "{") {
-      try {
-        const parsed = JSON.parse(message) as { message?: string }
-        message = parsed.message || message
-      } catch {
-        // keep original message on malformed JSON
-      }
-    }
-
-    toast.add({
-      description: message,
-      icon: "i-lucide-alert-circle",
-      color: "error",
-      duration: 0,
-    })
-  },
-})
+)
 
 async function handleSubmit(e: Event) {
   e.preventDefault()
