@@ -19,20 +19,18 @@ interface PickerItem extends CommandPaletteItem {
 const groups = computed(() => [
   {
     id: "repos",
-    items: (available.value ?? []).map(
-      (repo): PickerItem => ({
-        label: repo.fullName,
-        description: repo.description ?? "",
-        icon: "i-simple-icons-github",
-        fullName: repo.fullName,
-        private: repo.private,
-        // Keep the palette open on select; linking is idempotent and guarded.
-        onSelect: (event: Event) => {
-          event.preventDefault()
-          void linkRepo(repo.fullName)
-        },
-      }),
-    ),
+    items: (available.value ?? []).map((repo): PickerItem => ({
+      label: repo.fullName,
+      description: repo.description ?? "",
+      icon: "i-simple-icons-github",
+      fullName: repo.fullName,
+      private: repo.private,
+      // Keep the palette open on select; linking is idempotent and guarded.
+      onSelect: (event: Event) => {
+        event.preventDefault()
+        void linkRepo(repo.fullName)
+      },
+    })),
   },
 ])
 

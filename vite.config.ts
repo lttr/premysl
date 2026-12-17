@@ -35,13 +35,13 @@ export default defineConfig({
     tasks: {
       // Tools run directly (not via nested `vp run -r`) so the cached unit is
       // the leaf command and `srcInput` applies to it.
-      "verify:check": { command: "vp check", input: srcInput },
-      "verify:lint": { command: "eslint .", input: srcInput },
-      "verify:typecheck": { command: "nuxt typecheck", input: srcInput },
-      "verify:fallow": { command: "fallow dead-code", input: srcInput },
+      "verify:check": { command: "vp check", cache: { input: srcInput } },
+      "verify:lint": { command: "eslint .", cache: { input: srcInput } },
+      "verify:typecheck": { command: "nuxt typecheck", cache: { input: srcInput } },
+      "verify:fallow": { command: "fallow dead-code", cache: { input: srcInput } },
       // verify:smoke is intentionally omitted — booting the app needs runtime
       // secrets; nuxt build validates the production bundle instead.
-      "verify:build": { command: "nuxt build", input: srcInput },
+      "verify:build": { command: "nuxt build", cache: { input: srcInput } },
       "verify:all": {
         command: "echo verify done",
         dependsOn: [

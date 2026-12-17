@@ -187,7 +187,7 @@ export default defineEventHandler(async (event) => {
     z
       .object({
         model: z.string().refine(isModelKey, {
-          message: "Invalid model",
+          error: "Invalid model",
         }),
         messages: z.array(z.custom<UIMessage>()),
       })

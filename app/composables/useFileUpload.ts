@@ -68,7 +68,7 @@ function isBlobResult(value: unknown): value is BlobResult {
     value !== null &&
     typeof value === "object" &&
     "pathname" in value &&
-    typeof (value as { pathname: unknown }).pathname === "string"
+    typeof value.pathname === "string"
   )
 }
 

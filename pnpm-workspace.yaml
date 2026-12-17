@@ -1,5 +1,4 @@
-# pnpm 11 requires an explicit build-script decision per dependency (strictDepBuilds).
-# These are all trusted native-binary packages in the Nuxt/Vite toolchain.
+# Trusted native-binary packages in the Nuxt/Vite toolchain.
 allowBuilds:
   "@parcel/watcher": true
   esbuild: true
@@ -7,19 +6,10 @@ allowBuilds:
   unrs-resolver: true
   vue-demi: true
 catalog:
-  vite: npm:@voidzero-dev/vite-plus-core@latest
-  vitest: npm:@voidzero-dev/vite-plus-test@latest
-  vite-plus: latest
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.4000
+  vite-plus: 1.11.0
 overrides:
-  vite: "catalog:"
-  vitest: "catalog:"
-peerDependencyRules:
-  allowAny:
-    - vite
-    - vitest
-  allowedVersions:
-    vite: "*"
-    vitest: "*"
+  vite@*: "catalog:"
 permissions:
   fallow:
     skills: false

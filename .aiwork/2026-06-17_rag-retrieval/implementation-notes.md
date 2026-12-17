@@ -9,7 +9,7 @@ implementing `prd.md` + `visual-spec.html`. Read alongside ADR 0003.
   `repo_chunks` is declared in `schema.ts` (so `nuxt db generate` emits the
   scalar columns and the `F32_BLOB(1024)` vector column), but all inserts and
   searches use raw `sql`` `` through drizzle's `db.run`/`db.all`/`db.batch`.
-Reason: `vector32(?)`, `vector_distance_cos(...)`, FTS5 `MATCH`and`bm25()`
+  Reason: `vector32(?)`, `vector_distance_cos(...)`, FTS5 `MATCH`and`bm25()`
   are libSQL-native constructs the typed builder can't express. This keeps the
   ADR's "no hand-rolled BM25/cosine" promise (the DB does the math) while
   staying honest about what Drizzle can model.

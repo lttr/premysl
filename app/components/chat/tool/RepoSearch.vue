@@ -73,8 +73,7 @@ function formatDate(iso?: string): string {
           </div>
           <pre
             class="text-xs font-mono leading-relaxed bg-inverted/90 text-inverted rounded-lg p-3 overflow-auto max-h-64 whitespace-pre-wrap"
-            >{{ match.content }}</pre
-          >
+            >{{ match.content }}</pre>
         </div>
       </template>
 
