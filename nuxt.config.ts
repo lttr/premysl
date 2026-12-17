@@ -28,10 +28,6 @@ export default defineNuxtConfig({
     "nuxt-charts",
   ],
 
-  devtools: {
-    enabled: true,
-  },
-
   devServer: {
     port: 5040,
   },
@@ -76,6 +72,9 @@ export default defineNuxtConfig({
   },
 
   nitro: {
+    // Nitro's default esbuild target (es2019) downlevels for no reason: the
+    // server runs on the pinned Node.
+    esbuild: { options: { target: "esnext" } },
     experimental: {
       openAPI: true,
     },
