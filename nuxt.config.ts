@@ -1,4 +1,5 @@
 import { createRequire } from "node:module"
+import { z } from "zod"
 
 // @vscode/ripgrep ships its `rg` binary in a platform-specific optional
 // dependency (`@vscode/ripgrep-<platform>-<arch>`) resolved at runtime via a
@@ -38,27 +39,29 @@ export default defineNuxtConfig({
     staticRoutes: true,
   },
 
+  // Values are zod schemas: Nuxt coerces and checks the env overrides at
+  // server start, so NUXT_FAKE_EXTERNALS=1 arrives as true.
   runtimeConfig: {
     // NUXT_OWNER_GITHUB_HANDLE — e.g. "lttr". Private, server-only; never
     // serialized to the client. Required when requireAuth is on (fail closed).
-    ownerGithubHandle: "",
+    ownerGithubHandle: z.string().default(""),
     // Voyage API key for RAG embeddings (ADR 0003). Server-only, never sent to
     // the client. Bound to the unprefixed VOYAGE_API_KEY (as in .env.example),
     // matching the ANTHROPIC_API_KEY convention; NUXT_VOYAGE_API_KEY also wins.
-    voyageApiKey: process.env.VOYAGE_API_KEY ?? "",
+    voyageApiKey: z.string().default(process.env.VOYAGE_API_KEY ?? ""),
     // Test-only seams (dev only — paired with import.meta.dev, so they fail
     // closed in a production build). Server-only; never sent to the client.
     // NUXT_ALLOW_TEST_LOGIN — enable GET /auth/test-login.
-    allowTestLogin: "",
+    allowTestLogin: z.boolean().default(false),
     // NUXT_TEST_GITHUB_TOKEN — optional PAT put on the test-login session.
-    testGithubToken: "",
+    testGithubToken: z.string().default(""),
     // NUXT_FAKE_EXTERNALS — replace external systems with offline fakes and
     // enable GET /test/seed-repo.
-    fakeExternals: "",
+    fakeExternals: z.boolean().default(false),
     public: {
       // NUXT_PUBLIC_REQUIRE_AUTH — on in prod, off in dev by default. Only this
       // boolean reaches the client (so middleware knows whether to redirect).
-      requireAuth: process.env.NODE_ENV === "production",
+      requireAuth: z.boolean().default(process.env.NODE_ENV === "production"),
     },
   },
 

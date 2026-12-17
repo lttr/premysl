@@ -14,14 +14,7 @@ import type { AvailableRepo } from "./github"
 // behavior is unchanged. This is the single switch for offline dev. Never wire
 // any fake into the UI.
 export function fakeExternalsEnabled(): boolean {
-  return import.meta.dev && flagEnabled(useRuntimeConfig().fakeExternals)
-}
-
-// Nuxt parses runtime-config env overrides with destr, so NUXT_*=1 arrives as the
-// number 1 and =true as the boolean true (never the string "1"). Read these flags
-// by truthiness; an unset key keeps its "" default, which is falsy.
-export function flagEnabled(value: unknown): boolean {
-  return Boolean(value)
+  return import.meta.dev && useRuntimeConfig().fakeExternals
 }
 
 // Derive the v3 stream/generate result shapes straight from the mock model, so

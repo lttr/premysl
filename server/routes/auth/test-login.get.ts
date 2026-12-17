@@ -23,7 +23,7 @@ export default defineEventHandler(async (event) => {
   // Fail closed: dev build only (import.meta.dev is false in production). Enabled
   // by NUXT_ALLOW_TEST_LOGIN, or implicitly whenever the offline fakes are on (so
   // NUXT_FAKE_EXTERNALS alone is enough for rapid offline dev).
-  if (!import.meta.dev || !(flagEnabled(config.allowTestLogin) || fakeExternalsEnabled())) {
+  if (!import.meta.dev || !(config.allowTestLogin || fakeExternalsEnabled())) {
     throw createError({ status: 404, statusText: "Not Found" })
   }
 
