@@ -1,32 +1,23 @@
 {
   "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
-  // Nuxt registers these dirs by convention (pages/layouts/middleware/plugins,
-  // Nitro server routes, app entry) AND auto-imports components/composables/utils,
-  // so each is a reachability root. Anything not reachable from them is dead.
+  // Nuxt registers these dirs by convention (plugins, Nitro server routes, app
+  // entry) AND auto-imports components/composables/utils, so each is a
+  // reachability root; fallow's Nuxt plugin covers pages, layouts and middleware.
   "entry": [
     "nuxt.config.ts",
     "app.config.ts",
     "app/app.vue",
     "app/error.vue",
-    "app/pages/**/*.vue",
-    "app/layouts/**/*.vue",
-    "app/middleware/**/*.ts",
     "app/plugins/**/*.ts",
     "app/components/**/*.vue",
     "app/composables/**/*.ts",
     "app/utils/**/*.ts",
     "server/**/*.ts",
     "shared/**/*.{ts,d.ts}",
-    "reset.d.ts",
   ],
-  "ignorePatterns": [
-    ".nuxt/**",
-    ".output/**",
-    ".nitro/**",
-    ".data/**",
-    "dist/**",
-    "node_modules/**",
-  ],
+  // Type-only global augmentation, picked up by tsconfig, never shipped.
+  "supportEntry": ["reset.d.ts"],
+  "ignorePatterns": [".nuxt/**", ".output/**", ".nitro/**", ".data/**"],
   "autoImports": true,
   "ignoreDependencies": [
     // Iconify collections resolved at runtime by Nuxt Icon via `i-logos-*` /
@@ -39,10 +30,10 @@
     "shiki",
     // striptags is consumed in nuxt.config optimizeDeps + server utils.
     "striptags",
-    // REVIEW: no source references found — likely template leftovers, safe to
-    // remove. Suppressed only to keep the verify gate green; action separately.
-    "@ai-sdk/gateway",
-    "@vercel/blob",
+    // Run by Nuxt CLI commands, never imported: drizzle-kit by `nuxt db
+    // generate`, vue-tsc by `nuxt typecheck`.
+    "drizzle-kit",
+    "vue-tsc",
   ],
   // vite is catalog-aliased to the vite-plus core and consumed via `overrides:`
   // (forcing Nuxt's transitive resolution), not via a direct `catalog:` reference.
