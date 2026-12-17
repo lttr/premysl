@@ -7,10 +7,20 @@ Premysl: Lukas's single-tenant, self-hosted AI chat assistant. Nuxt 4, Nitro, Dr
 Use `vp` (Vite+), not pnpm/npm.
 
 - `vp run dev` — dev server on :5040
-- `vp run verify` — pre-push gate: `vp check` → `eslint .` → `nuxt typecheck` → `fallow dead-code` → `nuxt build`. Run before pushing. No unit tests.
+- `vp check --fix` — format, oxlint and type-check `.ts` files. Fast; use it often.
+- `vp run lint` — ESLint for Vue `<template>` rules only; oxlint covers scripts.
+- `vp run verify` — full gate: `vp check` → `eslint .` → `nuxt typecheck` → `fallow dead-code` → `nuxt build`. Run before pushing. No unit tests. Pre-commit runs `vp check --fix` on staged files; pre-push runs `lint` and `typecheck`.
 - `vp run db:generate` / `vp run db:migrate` — Drizzle migrations. Never hand-edit applied migrations.
 
 Formatting is owned by the vp formatter, not ESLint. oxc lint (in `vite.config.ts`) is strict and type-aware.
+
+## Imports
+
+Own code is imported explicitly (`imports.scan: false`, `components.dirs: []`); Vue, Nuxt and module APIs (`ref`, `useFetch`, `U*`) stay auto-imported. If something has no import, it comes from the framework or a module.
+
+- `~/` for `app/`, `#shared/` for `shared/`; relative paths only for siblings.
+- Lazy components: `defineAsyncComponent(() => import("~/components/Foo.vue"))`.
+- Server utils in `server/utils/` are still auto-imported by Nitro.
 
 ## Access model (terms defined in GLOSSARY.md — use them exactly)
 

@@ -28,3 +28,8 @@ logs
 .vercel
 .env*.local
 .fallow/
+
+# Personal Claude Code overrides
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/worktrees/
