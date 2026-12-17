@@ -36,6 +36,9 @@ export default defineNuxtConfig({
 
   experimental: {
     viewTransition: true,
+    strictRouteTypes: true,
+    typescriptPlugin: true,
+    staticRoutes: true,
   },
 
   runtimeConfig: {
