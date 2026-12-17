@@ -191,13 +191,6 @@ export default defineConfig({
         },
       },
       {
-        // JS-only configs whose default export lands here as `any`.
-        files: ["**/eslint.config.{js,mjs,cjs}"],
-        rules: {
-          "typescript/no-unsafe-argument": "off",
-        },
-      },
-      {
         // Sequential prefetch on app-ready is intentional — it avoids firing ten
         // parallel requests at once.
         files: ["app/layouts/default.vue"],
