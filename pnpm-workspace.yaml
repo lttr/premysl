@@ -7,8 +7,10 @@ allowBuilds:
 catalog:
   vite: npm:@voidzero-dev/vite-plus-core@8.4.4000
   vite-plus: 1.11.0
+  vitest: 5.1.2
 overrides:
   vite@*: "catalog:"
+  vitest@*: "catalog:"
   # ISSUE: vue-router 5.7.2 crashes vue-tsc's typed-router plugin
   # (https://github.com/vuejs/router/issues/3038).
   # DELETE WHEN: the lockfile resolves vue-router 5.7.3 or later.

@@ -10,7 +10,7 @@
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
     "typecheck": "nuxt typecheck",
-    "verify": "vp check && eslint . && nuxt typecheck && fallow dead-code && nuxt build",
+    "verify": "vp check && eslint . && nuxt typecheck && fallow dead-code && nuxt build && vp test",
     "db:generate": "nuxt db generate",
     "db:migrate": "nuxt db migrate",
     "prepare": "vp config"
@@ -44,16 +44,21 @@
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.17.0",
+    "@nuxt/test-utils": "^4.5.0",
     "@total-typescript/ts-reset": "^0.6.1",
     "@types/node": "^26.6.12",
     "@types/tar-stream": "^3.1.5",
+    "@vue/test-utils": "^2.6.0",
     "drizzle-kit": "^0.31.11",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-oxlint": "^1.98.0",
     "fallow": "^3.58.0",
+    "happy-dom": "^21.0.4",
+    "playwright-core": "^1.66.0",
     "typescript": "^6.0.3",
     "vite-plus": "catalog:",
+    "vitest": "catalog:",
     "vue-tsc": "^3.4.2"
   },
   "packageManager": "pnpm@12.29.0"

@@ -20,7 +20,14 @@ const ripgrepBinary = (() => {
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ["@nuxt/eslint", "@nuxt/ui", "@comark/vue", "@nuxthub/core", "nuxt-auth-utils"],
+  modules: [
+    "@nuxt/eslint",
+    "@nuxt/ui",
+    "@comark/vue",
+    "@nuxthub/core",
+    "nuxt-auth-utils",
+    "@nuxt/test-utils/module",
+  ],
 
   // Own code is imported explicitly; Vue, Nuxt and module APIs stay auto-imported.
   imports: { scan: false },
@@ -73,6 +80,8 @@ export default defineNuxtConfig({
     // oxlint's type-aware tsgolint pass) can resolve .vue imports. vue-tsc still
     // resolves SFCs through its own language plugin for full template checking.
     shim: true,
+    // test/nuxt is covered by the app tsconfig; the other test folders need adding.
+    sharedTsConfig: { include: ["../test/unit/**/*", "../test/e2e/**/*"] },
   },
 
   nitro: {

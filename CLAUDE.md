@@ -9,7 +9,8 @@ Use `vp` (Vite+), not pnpm/npm.
 - `vp run dev` — dev server on :5040
 - `vp check --fix` — format, oxlint and type-check `.ts` files. Fast; use it often.
 - `vp run lint` — ESLint for Vue `<template>` rules only; oxlint covers scripts.
-- `vp run verify` — full gate: `vp check` → `eslint .` → `nuxt typecheck` → `fallow dead-code` → `nuxt build`. Run before pushing. No unit tests. Pre-commit runs `vp check --fix` on staged files; pre-push runs `lint` and `typecheck`.
+- `vp run verify` — full gate: `vp check` → `eslint .` → `nuxt typecheck` → `fallow dead-code` → `nuxt build` → `vp test`. Run before pushing. Pre-commit runs `vp check --fix` on staged files; pre-push runs `lint` and `typecheck`.
+- `vp test` — Vitest projects: `test/unit/` (plain), `test/nuxt/` (`mountSuspended`; wrap components that use tooltips in `UApp`), `test/e2e/` (production build, locked mode, installed Chrome).
 - `vp run db:generate` / `vp run db:migrate` — Drizzle migrations. Never hand-edit applied migrations.
 
 Formatting is owned by the vp formatter, not ESLint. oxc lint (in `vite.config.ts`) is strict and type-aware.
