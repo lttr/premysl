@@ -22,8 +22,6 @@
     "@iconify-json/simple-icons",
     // libsql is the runtime DB driver wired through NuxtHub (hub.db = sqlite).
     "@libsql/client",
-    // striptags is consumed in nuxt.config optimizeDeps + server utils.
-    "striptags",
     // Run by Nuxt CLI commands, never imported: drizzle-kit by `nuxt db
     // generate`, vue-tsc by `nuxt typecheck`.
     "drizzle-kit",

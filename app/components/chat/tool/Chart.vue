@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { ChartCategory } from "@nuxt/ui"
 import type { ChartUIToolInvocation } from "#shared/utils/tools/chart"
 const props = defineProps<{
   invocation: ChartUIToolInvocation
@@ -30,31 +31,14 @@ const message = computed(() => {
   )
 })
 
-const xFormatter = (invocation: ChartUIToolInvocation) => {
-  return (tick: number, _i?: number, _ticks?: number[]): string => {
-    if (!invocation.output?.data[tick]) return ""
-    return String(invocation.output.data[tick][invocation.output.xKey] ?? "")
-  }
-}
+const categories = (invocation: ChartUIToolInvocation): ChartCategory[] =>
+  invocation.output?.series.map((serie) => ({
+    key: serie.key,
+    label: serie.name,
+    color: serie.color,
+  })) ?? []
 
-const categories = (
-  invocation: ChartUIToolInvocation,
-): Record<string, BulletLegendItemInterface> => {
-  if (!invocation.output?.series) return {}
-  const result: Record<string, BulletLegendItemInterface> = {}
-  for (const serie of invocation.output.series) {
-    result[serie.key] = {
-      name: serie.name,
-      color: serie.color,
-    }
-  }
-  return result
-}
-
-const formatValue = (value: string | number | undefined): string => {
-  if (value === undefined || value === null) return "N/A"
-  if (typeof value === "string") return value
-
+const formatValue = (value: number): string => {
   if (Number.isInteger(value)) {
     return value.toLocaleString()
   }
@@ -79,52 +63,19 @@ const formatValue = (value: string | number | undefined): string => {
     <div class="relative overflow-hidden">
       <div class="dot-pattern h-full -top-5 left-0 right-0" />
 
-      <LineChart
+      <UChart
+        type="line"
+        curve="monotone"
         :height="300"
         :data="invocation.output.data"
+        :index="invocation.output.xKey"
         :categories="categories(invocation)"
-        :x-formatter="xFormatter(invocation)"
         :x-label="invocation.output.xLabel"
         :y-label="invocation.output.yLabel"
-        :y-grid-line="true"
-        :curve-type="CurveType.MonotoneX"
-        :legend-position="LegendPosition.TopCenter"
-        :hide-legend="false"
-        :x-num-ticks="Math.min(6, invocation.output.data.length)"
-        :y-num-ticks="5"
-        :show-tooltip="true"
-      >
-        <template #tooltip="{ values }">
-          <div
-            class="bg-muted/50 rounded-sm px-2 py-1 shadow-lg backdrop-blur-sm max-w-xs ring ring-offset-2 ring-offset-bg ring-default border border-default"
-          >
-            <div
-              v-if="values && values[invocation.output.xKey]"
-              class="text-sm font-semibold text-highlighted mb-2"
-            >
-              {{ values[invocation.output.xKey] }}
-            </div>
-            <div class="space-y-1.5">
-              <div
-                v-for="serie in invocation.output.series"
-                :key="serie.key"
-                class="flex items-center justify-between gap-3"
-              >
-                <div class="flex items-center gap-2 min-w-0">
-                  <div
-                    class="size-2.5 rounded-full shrink-0"
-                    :style="{ backgroundColor: serie.color }"
-                  />
-                  <span class="text-sm text-muted truncate">{{ serie.name }}</span>
-                </div>
-                <span class="text-sm font-semibold text-highlighted shrink-0">
-                  {{ formatValue(values?.[serie.key]) }}
-                </span>
-              </div>
-            </div>
-          </div>
-        </template>
-      </LineChart>
+        :grid="false"
+        :legend="true"
+        :format="formatValue"
+      />
     </div>
   </div>
 
@@ -146,15 +97,6 @@ const formatValue = (value: string | number | undefined): string => {
 
 <style>
 :root {
-  --vis-tooltip-padding: 0 !important;
-  --vis-tooltip-background-color: transparent !important;
-  --vis-tooltip-border-color: transparent !important;
-
-  --vis-axis-grid-color: rgba(255, 255, 255, 0) !important;
-  --vis-axis-tick-label-color: var(--ui-text-muted) !important;
-  --vis-axis-label-color: var(--ui-text-toned) !important;
-  --vis-legend-label-color: var(--ui-text-muted) !important;
-
   --dot-pattern-color: #111827;
 }
 

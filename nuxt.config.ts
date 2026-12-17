@@ -19,14 +19,7 @@ const ripgrepBinary = (() => {
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: [
-    "@nuxt/eslint",
-    "@nuxt/ui",
-    "@comark/vue",
-    "@nuxthub/core",
-    "nuxt-auth-utils",
-    "nuxt-charts",
-  ],
+  modules: ["@nuxt/eslint", "@nuxt/ui", "@comark/vue", "@nuxthub/core", "nuxt-auth-utils"],
 
   // Own code is imported explicitly; Vue, Nuxt and module APIs stay auto-imported.
   imports: { scan: false },
@@ -93,11 +86,5 @@ export default defineNuxtConfig({
   hub: {
     db: "sqlite",
     blob: true,
-  },
-
-  vite: {
-    optimizeDeps: {
-      include: ["striptags"],
-    },
   },
 })
