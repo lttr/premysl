@@ -1,7 +1,7 @@
 providers = ["node"]
 
 [variables]
-NIXPACKS_NODE_VERSION = '24'
+NIXPACKS_NODE_VERSION = '26'
 # nuxt build exceeds Node's ~2 GB default heap on this app (shiki grammars +
 # AI SDK); raise the cap so it uses the VPS's available RAM.
 NODE_OPTIONS = '--max-old-space-size=4096'
