@@ -1,4 +1,4 @@
-import highlight from "@comark/nuxt/plugins/highlight"
+import highlight from "@comark/plugin-shiki"
 import html from "@shikijs/langs/html"
 import css from "@shikijs/langs/css"
 import python from "@shikijs/langs/python"
@@ -19,7 +19,7 @@ import toml from "@shikijs/langs/toml"
 import graphql from "@shikijs/langs/graphql"
 import SourceLink from "./SourceLink.vue"
 
-export default defineComarkComponent({
+export default defineMarkdownComponent({
   name: "ChatComark",
   plugins: [
     highlight({
