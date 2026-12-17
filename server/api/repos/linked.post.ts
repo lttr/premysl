@@ -1,3 +1,4 @@
+import { createError, defineEventHandler, readValidatedBody } from "nuxt/server"
 import { db, schema } from "hub:db"
 import { and, eq } from "drizzle-orm"
 import { z } from "zod"
@@ -20,7 +21,7 @@ export default defineEventHandler(async (event) => {
       ),
   })
   if (existing) {
-    throw createError({ statusCode: 409, statusMessage: "Repository already linked" })
+    throw createError({ status: 409, statusText: "Repository already linked" })
   }
 
   const { defaultBranch, commitSha, commitDate } = await getRepoMeta(token, fullName)
@@ -42,7 +43,7 @@ export default defineEventHandler(async (event) => {
       .values({ id, userId, fullName, defaultBranch, snapshotPath, commitSha })
       .returning()
     if (!row) {
-      throw createError({ statusCode: 500, statusMessage: "Failed to link repository" })
+      throw createError({ status: 500, statusText: "Failed to link repository" })
     }
   } catch (error) {
     // Roll back the on-disk snapshot if the record could not be written.
@@ -65,8 +66,8 @@ export default defineEventHandler(async (event) => {
   } catch (error) {
     console.error("[link] RAG indexing failed:", error)
     throw createError({
-      statusCode: 502,
-      statusMessage:
+      status: 502,
+      statusText:
         "Repository linked and searchable with grep, but RAG indexing failed. Refresh the repository to retry RAG indexing.",
     })
   }

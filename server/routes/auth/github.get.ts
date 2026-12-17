@@ -1,4 +1,5 @@
-import type { H3Error, H3Event } from "h3"
+import { createError, sendRedirect, useRuntimeConfig } from "nuxt/server"
+import type { RequestEvent, NuxtError } from "nuxt/server"
 import { db, schema } from "hub:db"
 import { and, eq } from "drizzle-orm"
 import { z } from "zod"
@@ -23,10 +24,10 @@ export default defineOAuthGitHubEventHandler({
     scope: ["repo"],
   },
   async onSuccess(
-    event: H3Event,
+    event: RequestEvent,
     { user: ghUser, tokens }: { user: GitHubUser; tokens: { access_token: string } },
   ) {
-    const config = useRuntimeConfig(event)
+    const config = useRuntimeConfig()
 
     // In locked mode, only the owner may obtain a session. Fail closed (no
     // session issued) for any non-owner or when no owner handle is configured.
@@ -56,7 +57,7 @@ export default defineOAuthGitHubEventHandler({
     }
 
     if (!user) {
-      throw createError({ statusCode: 500, statusMessage: "Failed to create user" })
+      throw createError({ status: 500, statusText: "Failed to create user" })
     }
 
     // Adopt any anonymous local chats created in open mode into this account.
@@ -72,7 +73,7 @@ export default defineOAuthGitHubEventHandler({
     return sendRedirect(event, "/")
   },
   // Optional, will return a json error and 401 status code by default
-  async onError(event: H3Event, error: H3Error) {
+  async onError(event: RequestEvent, error: NuxtError) {
     console.error("GitHub OAuth error:", error)
     return sendRedirect(event, "/")
   },

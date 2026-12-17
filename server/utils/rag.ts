@@ -1,3 +1,4 @@
+import { createError } from "nuxt/server"
 import type { RepoSearchOutput, RepoSearchSnippet } from "#shared/utils/tools/repo-search"
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
@@ -74,7 +75,7 @@ async function embedFile(
   if (chunks.length === 0) return []
   const vectors = await embedDocumentChunks(chunks.map((chunk) => embedText(chunk)))
   if (vectors.length !== chunks.length) {
-    throw createError({ statusCode: 502, statusMessage: `Embedding incomplete for ${relPath}` })
+    throw createError({ status: 502, statusText: `Embedding incomplete for ${relPath}` })
   }
   return chunks.map((chunk, i) => ({
     id: crypto.randomUUID(),

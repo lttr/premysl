@@ -1,3 +1,4 @@
+import { createError, defineEventHandler, getRouterParams } from "nuxt/server"
 import { FILE_UPLOAD_CONFIG } from "#shared/utils/file"
 import { blob } from "hub:blob"
 import { db, schema } from "hub:db"
@@ -10,7 +11,7 @@ export default defineEventHandler(async (event) => {
   const paramsSchema = z.object({
     chatId: z.string(),
   })
-  const { chatId } = await getValidatedRouterParams(event, (data) => paramsSchema.parse(data))
+  const { chatId } = paramsSchema.parse(getRouterParams(event))
 
   const chat = await db.query.chats.findFirst({
     where: () => eq(schema.chats.id, chatId),
@@ -18,8 +19,8 @@ export default defineEventHandler(async (event) => {
 
   if (chat && chat.userId !== userId) {
     throw createError({
-      statusCode: 403,
-      statusMessage: "You do not have permission to upload files to this chat",
+      status: 403,
+      statusText: "You do not have permission to upload files to this chat",
     })
   }
 

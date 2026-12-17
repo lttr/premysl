@@ -1,3 +1,4 @@
+import { useRuntimeConfig } from "nuxt/server"
 import { MockLanguageModelV3 } from "ai/test"
 import { simulateReadableStream } from "ai"
 import type { LanguageModel } from "ai"

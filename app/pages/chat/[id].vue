@@ -49,7 +49,7 @@ const input = ref("")
 
 const chat = new Chat({
   id: data.value?.id,
-  messages: data.value?.messages,
+  messages: data.value?.messages.map((message) => ({ ...message, parts: message.parts ?? [] })),
   transport: new DefaultChatTransport({
     api: `/api/chats/${data.value?.id}`,
     body: {

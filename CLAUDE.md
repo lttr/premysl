@@ -20,7 +20,7 @@ Own code is imported explicitly (`imports.scan: false`, `components.dirs: []`); 
 
 - `~/` for `app/`, `#shared/` for `shared/`; relative paths only for siblings.
 - Lazy components: `defineAsyncComponent(() => import("~/components/Foo.vue"))`.
-- Server utils in `server/utils/` are still auto-imported by Nitro.
+- Server code imports helpers from `nuxt/server`, not `h3` (compatibility version 5). Its own utils in `server/utils/` are still auto-imported.
 
 ## Access model (terms defined in GLOSSARY.md — use them exactly)
 

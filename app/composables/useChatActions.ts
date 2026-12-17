@@ -90,7 +90,7 @@ async function deleteChat(
       chatsCache.data.value = chatsCache.data.value.filter((c) => c.id !== id)
     }
 
-    if (deps.route.params.id === id) {
+    if ("id" in deps.route.params && deps.route.params.id === id) {
       await navigateTo("/")
     }
 

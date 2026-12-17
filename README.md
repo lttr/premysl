@@ -59,7 +59,7 @@ Uses [nuxt-auth-utils](https://github.com/atinux/nuxt-auth-utils) with GitHub OA
 ```bash
 NUXT_OAUTH_GITHUB_CLIENT_ID=<your-github-oauth-app-client-id>
 NUXT_OAUTH_GITHUB_CLIENT_SECRET=<your-github-oauth-app-client-secret>
-NUXT_SESSION_PASSWORD=<your-password-minimum-32-characters>
+NUXT_APP_SECRET=<openssl rand -base64 32>
 ```
 
 ### Blob storage
@@ -141,8 +141,8 @@ pnpm preview
 ### Deployment
 
 Deploys to [Coolify](https://coolify.io) via Nixpacks (`nixpacks.toml`,
-Node 24, port 3000). Pushes to `main` auto-deploy through the configured
-GitHub App. The app needs runtime secrets to boot: `NUXT_SESSION_PASSWORD`,
+Node 26, port 3000). Pushes to `main` auto-deploy through the configured
+GitHub App. The app needs runtime secrets to boot: `NUXT_APP_SECRET`,
 GitHub OAuth credentials, and AI provider keys. The database is a local SQLite
 file on the mounted `.data` volume — no database URL or token required.
 

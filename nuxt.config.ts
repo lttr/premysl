@@ -69,7 +69,8 @@ export default defineNuxtConfig({
     },
   },
 
-  compatibilityDate: "2024-07-11",
+  future: { compatibilityVersion: 5 },
+  compatibilityDate: "2026-11-19",
 
   typescript: {
     // Emit a `declare module "*.vue"` shim so tools that use plain tsc (e.g.

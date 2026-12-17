@@ -1,3 +1,4 @@
+import { createError, defineEventHandler, getRouterParams, readValidatedBody } from "nuxt/server"
 import { db, schema } from "hub:db"
 import { and, eq } from "drizzle-orm"
 import { z } from "zod"
@@ -5,9 +6,7 @@ import { z } from "zod"
 export default defineEventHandler(async (event) => {
   const { id: userId } = await requireRequestUser(event)
 
-  const { id } = await getValidatedRouterParams(event, (data) =>
-    z.object({ id: z.string() }).parse(data),
-  )
+  const { id } = z.object({ id: z.string() }).parse(getRouterParams(event))
 
   const { title } = await readValidatedBody(event, (data) =>
     z.object({ title: z.string().trim().min(1).max(100) }).parse(data),
@@ -18,7 +17,7 @@ export default defineEventHandler(async (event) => {
   })
 
   if (!chat) {
-    throw createError({ statusCode: 404, statusMessage: "Chat not found" })
+    throw createError({ status: 404, statusText: "Chat not found" })
   }
 
   const [updated] = await db
@@ -28,7 +27,7 @@ export default defineEventHandler(async (event) => {
     .returning()
 
   if (!updated) {
-    throw createError({ statusCode: 404, statusMessage: "Chat not found" })
+    throw createError({ status: 404, statusText: "Chat not found" })
   }
 
   return updated

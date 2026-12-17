@@ -1,3 +1,4 @@
+import { createError, useRuntimeConfig } from "nuxt/server"
 import { z } from "zod"
 
 // Small fetch-based client for Voyage's contextualized chunk embeddings
@@ -25,8 +26,8 @@ function voyageKey(): string {
   const key = useRuntimeConfig().voyageApiKey
   if (key === "") {
     throw createError({
-      statusCode: 500,
-      statusMessage: "VOYAGE_API_KEY is not configured — RAG indexing is unavailable",
+      status: 500,
+      statusText: "VOYAGE_API_KEY is not configured — RAG indexing is unavailable",
     })
   }
   return key
@@ -54,8 +55,8 @@ async function contextualizedEmbeddings(
   })
   if (!response.ok) {
     throw createError({
-      statusCode: 502,
-      statusMessage: `Voyage embedding request failed (${response.status})`,
+      status: 502,
+      statusText: `Voyage embedding request failed (${response.status})`,
     })
   }
   const parsed = voyageResponseSchema.parse(await response.json())
@@ -85,7 +86,7 @@ export async function embedQuery(query: string): Promise<number[]> {
   const [group] = await contextualizedEmbeddings([[query]], "query")
   const embedding = group?.[0]
   if (embedding === undefined) {
-    throw createError({ statusCode: 502, statusMessage: "Voyage returned no query embedding" })
+    throw createError({ status: 502, statusText: "Voyage returned no query embedding" })
   }
   return embedding
 }

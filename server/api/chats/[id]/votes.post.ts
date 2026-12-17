@@ -1,3 +1,4 @@
+import { createError, defineEventHandler, getRouterParams, readValidatedBody } from "nuxt/server"
 import { db, schema } from "hub:db"
 import { and, eq } from "drizzle-orm"
 import { z } from "zod"
@@ -5,9 +6,7 @@ import { z } from "zod"
 export default defineEventHandler(async (event) => {
   const { id: userId } = await requireRequestUser(event)
 
-  const { id } = await getValidatedRouterParams(event, (data) =>
-    z.object({ id: z.string() }).parse(data),
-  )
+  const { id } = z.object({ id: z.string() }).parse(getRouterParams(event))
 
   const { messageId, isUpvoted } = await readValidatedBody(event, (data) =>
     z.object({ messageId: z.string(), isUpvoted: z.boolean().optional() }).parse(data),
@@ -18,7 +17,7 @@ export default defineEventHandler(async (event) => {
   })
 
   if (!chat) {
-    throw createError({ statusCode: 404, statusMessage: "Chat not found" })
+    throw createError({ status: 404, statusText: "Chat not found" })
   }
 
   const message = await db.query.messages.findFirst({
@@ -26,11 +25,11 @@ export default defineEventHandler(async (event) => {
   })
 
   if (!message) {
-    throw createError({ statusCode: 404, statusMessage: "Message not found" })
+    throw createError({ status: 404, statusText: "Message not found" })
   }
 
   if (message.role !== "assistant") {
-    throw createError({ statusCode: 400, statusMessage: "Can only vote on assistant messages" })
+    throw createError({ status: 400, statusText: "Can only vote on assistant messages" })
   }
 
   if (isUpvoted === undefined) {

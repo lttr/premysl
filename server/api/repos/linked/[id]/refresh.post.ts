@@ -1,3 +1,4 @@
+import { createError, defineEventHandler, getRouterParams } from "nuxt/server"
 import { db, schema } from "hub:db"
 import { and, eq } from "drizzle-orm"
 import { z } from "zod"
@@ -8,16 +9,14 @@ import { z } from "zod"
 export default defineEventHandler(async (event) => {
   const { id: userId } = await requireRequestUser(event)
   const token = await requireGithubToken(event)
-  const { id } = await getValidatedRouterParams(event, (data) =>
-    z.object({ id: z.string() }).parse(data),
-  )
+  const { id } = z.object({ id: z.string() }).parse(getRouterParams(event))
 
   const row = await db.query.linkedRepositories.findFirst({
     where: () =>
       and(eq(schema.linkedRepositories.id, id), eq(schema.linkedRepositories.userId, userId)),
   })
   if (!row) {
-    throw createError({ statusCode: 404, statusMessage: "Linked repository not found" })
+    throw createError({ status: 404, statusText: "Linked repository not found" })
   }
 
   const { defaultBranch, commitSha, commitDate } = await getRepoMeta(token, row.fullName)
@@ -44,9 +43,8 @@ export default defineEventHandler(async (event) => {
   } catch (error) {
     console.error("[refresh] RAG re-indexing failed:", error)
     throw createError({
-      statusCode: 502,
-      statusMessage:
-        "Snapshot refreshed for grep, but RAG re-indexing failed. Try refreshing again.",
+      status: 502,
+      statusText: "Snapshot refreshed for grep, but RAG re-indexing failed. Try refreshing again.",
     })
   }
 
@@ -56,7 +54,7 @@ export default defineEventHandler(async (event) => {
     .where(and(eq(schema.linkedRepositories.id, id), eq(schema.linkedRepositories.userId, userId)))
     .returning()
   if (!updated) {
-    throw createError({ statusCode: 500, statusMessage: "Failed to refresh repository" })
+    throw createError({ status: 500, statusText: "Failed to refresh repository" })
   }
   return toLinkedRepo(updated)
 })

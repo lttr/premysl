@@ -1,4 +1,5 @@
-import type { H3Event } from "h3"
+import { createError } from "nuxt/server"
+import type { RequestEvent } from "nuxt/server"
 import { createGunzip } from "node:zlib"
 import { Readable } from "node:stream"
 import { buffer } from "node:stream/consumers"
@@ -22,7 +23,7 @@ export interface AvailableRepo {
 // The owner's GitHub connection (OAuth access token) lives only in the session's
 // server-only `secure` field. Fail closed with a clear message when it is absent
 // (e.g. open mode with no GitHub login yet).
-export async function requireGithubToken(event: H3Event): Promise<string> {
+export async function requireGithubToken(event: RequestEvent): Promise<string> {
   // In fake mode no real connection exists; hand back a placeholder token so the
   // guard passes and the link / refresh flow runs offline.
   if (fakeExternalsEnabled()) return FAKE_GITHUB_TOKEN
@@ -30,8 +31,8 @@ export async function requireGithubToken(event: H3Event): Promise<string> {
   const token = session.secure?.githubToken
   if (token === undefined || token === "") {
     throw createError({
-      statusCode: 400,
-      statusMessage: "GitHub connection required — log in with GitHub first",
+      status: 400,
+      statusText: "GitHub connection required — log in with GitHub first",
     })
   }
   return token
@@ -48,8 +49,8 @@ async function ghFetch(token: string, path: string): Promise<Response> {
   })
   if (!response.ok) {
     throw createError({
-      statusCode: 502,
-      statusMessage: `GitHub request failed (${response.status}) for ${path}`,
+      status: 502,
+      statusText: `GitHub request failed (${response.status}) for ${path}`,
     })
   }
   return response
@@ -83,8 +84,8 @@ async function ghGraphQL<T>(
   })
   if (!response.ok) {
     throw createError({
-      statusCode: 502,
-      statusMessage: `GitHub GraphQL request failed (${response.status})`,
+      status: 502,
+      statusText: `GitHub GraphQL request failed (${response.status})`,
     })
   }
   return schema.parse(await response.json())

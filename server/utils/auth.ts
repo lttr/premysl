@@ -1,4 +1,5 @@
-import type { H3Event } from "h3"
+import { createError, useRuntimeConfig } from "nuxt/server"
+import type { RequestEvent } from "nuxt/server"
 
 // Anonymous identity used in open mode. A fixed id (not random) so locally
 // created chats survive cookie/browser changes and all belong to one local user.
@@ -20,8 +21,8 @@ export function isOwner(handle: string, owner: string): boolean {
 // authenticated and the GitHub username equals the configured owner handle.
 // Open mode (requireAuth off): the logged-in user if present, else the fixed
 // anonymous local user — so the app works with zero login.
-export async function requireRequestUser(event: H3Event): Promise<RequestUser> {
-  const config = useRuntimeConfig(event)
+export async function requireRequestUser(event: RequestEvent): Promise<RequestUser> {
+  const config = useRuntimeConfig()
   const session = await getUserSession(event)
   const user = session.user
 
@@ -29,7 +30,7 @@ export async function requireRequestUser(event: H3Event): Promise<RequestUser> {
     if (user !== undefined && isOwner(user.username, config.ownerGithubHandle)) {
       return { id: user.id, username: user.username }
     }
-    throw createError({ statusCode: 401, statusMessage: "Unauthorized" })
+    throw createError({ status: 401, statusText: "Unauthorized" })
   }
 
   if (user !== undefined) {

@@ -1,3 +1,10 @@
+import {
+  createError,
+  defineEventHandler,
+  getQuery,
+  sendRedirect,
+  useRuntimeConfig,
+} from "nuxt/server"
 import { db, schema } from "hub:db"
 import { eq } from "drizzle-orm"
 
@@ -12,12 +19,12 @@ import { eq } from "drizzle-orm"
 // Repo snapshot features additionally need a real token: set
 // NUXT_TEST_GITHUB_TOKEN (a PAT with `repo` scope) to populate secure.githubToken.
 export default defineEventHandler(async (event) => {
-  const config = useRuntimeConfig(event)
+  const config = useRuntimeConfig()
   // Fail closed: dev build only (import.meta.dev is false in production). Enabled
   // by NUXT_ALLOW_TEST_LOGIN, or implicitly whenever the offline fakes are on (so
   // NUXT_FAKE_EXTERNALS alone is enough for rapid offline dev).
   if (!import.meta.dev || !(flagEnabled(config.allowTestLogin) || fakeExternalsEnabled())) {
-    throw createError({ statusCode: 404, statusMessage: "Not Found" })
+    throw createError({ status: 404, statusText: "Not Found" })
   }
 
   const asParam = getQuery(event).as
@@ -28,8 +35,8 @@ export default defineEventHandler(async (event) => {
     requested ?? (config.ownerGithubHandle || (fakeExternalsEnabled() ? "tester" : ""))
   if (!username) {
     throw createError({
-      statusCode: 400,
-      statusMessage: "No username: pass ?as=<handle> or set NUXT_OWNER_GITHUB_HANDLE",
+      status: 400,
+      statusText: "No username: pass ?as=<handle> or set NUXT_OWNER_GITHUB_HANDLE",
     })
   }
 
@@ -53,7 +60,7 @@ export default defineEventHandler(async (event) => {
       .returning()
   }
   if (!user) {
-    throw createError({ statusCode: 500, statusMessage: "Failed to create test user" })
+    throw createError({ status: 500, statusText: "Failed to create test user" })
   }
 
   const githubToken = config.testGithubToken

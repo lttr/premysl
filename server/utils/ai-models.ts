@@ -1,3 +1,4 @@
+import { createError } from "nuxt/server"
 import { MODELS, isModelKey } from "#shared/utils/models"
 import { anthropic } from "@ai-sdk/anthropic"
 import { google } from "@ai-sdk/google"
@@ -18,7 +19,7 @@ const PROVIDERS = { anthropic, openai, google }
 // fake instead, so the chat path runs without hitting any provider.
 export function resolveModel(key: string): LanguageModel {
   if (!isModelKey(key)) {
-    throw createError({ statusCode: 400, statusMessage: `Unknown model: ${key}` })
+    throw createError({ status: 400, statusText: `Unknown model: ${key}` })
   }
   const { provider, modelId } = MODELS[key]
   if (fakeExternalsEnabled()) return fakeLanguageModel(modelId)

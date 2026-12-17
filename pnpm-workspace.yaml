@@ -10,6 +10,10 @@ catalog:
   vite-plus: 1.11.0
 overrides:
   vite@*: "catalog:"
+  # ISSUE: vue-router 5.7.2 crashes vue-tsc's typed-router plugin
+  # (https://github.com/vuejs/router/issues/3038).
+  # DELETE WHEN: the lockfile resolves vue-router 5.7.3 or later.
+  vue-router@5.7.2: 5.7.1
 permissions:
   fallow:
     skills: false

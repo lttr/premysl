@@ -1,3 +1,4 @@
+import type { UIMessage } from "ai"
 import {
   sqliteTable,
   text,
@@ -88,7 +89,7 @@ export const messages = sqliteTable(
       .notNull()
       .references(() => chats.id, { onDelete: "cascade" }),
     role: text("role", { enum: ["user", "assistant", "system"] }).notNull(),
-    parts: text("parts", { mode: "json" }),
+    parts: text("parts", { mode: "json" }).$type<UIMessage["parts"]>(),
     ...timestamps,
   },
   (table) => [index("messages_chat_id_idx").on(table.chatId)],

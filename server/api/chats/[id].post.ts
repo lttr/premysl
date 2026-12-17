@@ -1,3 +1,4 @@
+import { createError, defineEventHandler, getRouterParams, readValidatedBody } from "nuxt/server"
 import { MODELS, TITLE_MODEL, isModelKey } from "#shared/utils/models"
 import type { RetrievalMode } from "#shared/utils/retrieval-mode"
 import { chartTool } from "#shared/utils/tools/chart"
@@ -28,13 +29,6 @@ import type { GoogleLanguageModelOptions } from "@ai-sdk/google"
 // import { google } from '@ai-sdk/google'
 import type { OpenAILanguageModelResponsesOptions } from "@ai-sdk/openai"
 import { openai } from "@ai-sdk/openai"
-
-defineRouteMeta({
-  openAPI: {
-    description: "Chat with AI.",
-    tags: ["ai"],
-  },
-})
 
 function needsTitle(title: string | null | undefined): boolean {
   return title === null || title === undefined || title === ""
@@ -189,9 +183,7 @@ function buildSystemPrompt(username: string | undefined, retrievalMode: Retrieva
 export default defineEventHandler(async (event) => {
   const { id: userId, username } = await requireRequestUser(event)
 
-  const { id } = await getValidatedRouterParams(event, (data) =>
-    z.object({ id: z.string() }).parse(data),
-  )
+  const { id } = z.object({ id: z.string() }).parse(getRouterParams(event))
 
   const { model, messages } = await readValidatedBody(event, (data) =>
     z
@@ -214,21 +206,19 @@ export default defineEventHandler(async (event) => {
     },
   })
   if (!chat) {
-    throw createError({ statusCode: 404, statusMessage: "Chat not found" })
+    throw createError({ status: 404, statusText: "Chat not found" })
   }
 
   await ensureTitle(id, chat.title, messages)
   await saveLastUserMessage(id, messages)
 
-  const abortController = new AbortController()
-  event.node.req.on("close", () => {
-    abortController.abort()
-  })
+  // Aborts when the client disconnects, which stops the model stream.
+  const abortSignal = event.req.signal
 
   const stream = createUIMessageStream({
     execute: async ({ writer }) => {
       const result = streamText({
-        abortSignal: abortController.signal,
+        abortSignal,
         model: resolveModel(model),
         system: buildSystemPrompt(username, chat.retrievalMode),
         messages: await convertToModelMessages(messages),

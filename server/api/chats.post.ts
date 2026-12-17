@@ -1,3 +1,4 @@
+import { createError, defineEventHandler, readValidatedBody } from "nuxt/server"
 import { isRetrievalMode } from "#shared/utils/retrieval-mode"
 import type { UIMessage } from "ai"
 import { db, schema } from "hub:db"
@@ -27,7 +28,7 @@ export default defineEventHandler(async (event) => {
     .returning()
 
   if (!chat) {
-    throw createError({ statusCode: 500, statusMessage: "Failed to create chat" })
+    throw createError({ status: 500, statusText: "Failed to create chat" })
   }
 
   await db.insert(schema.messages).values({

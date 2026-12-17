@@ -1,3 +1,4 @@
+import { createError, defineEventHandler } from "nuxt/server"
 import { mkdir, writeFile } from "node:fs/promises"
 import { dirname, join } from "node:path"
 import { db, schema } from "hub:db"
@@ -15,7 +16,7 @@ import { and, eq } from "drizzle-orm"
 
 export default defineEventHandler(async (event) => {
   if (!fakeExternalsEnabled()) {
-    throw createError({ statusCode: 404, statusMessage: "Not Found" })
+    throw createError({ status: 404, statusText: "Not Found" })
   }
   const { id: userId } = await requireRequestUser(event)
 
@@ -57,7 +58,7 @@ export default defineEventHandler(async (event) => {
     .returning()
   if (!row) {
     await deleteSnapshotDir(snapshotPath)
-    throw createError({ statusCode: 500, statusMessage: "Failed to seed fixture repository" })
+    throw createError({ status: 500, statusText: "Failed to seed fixture repository" })
   }
   return toLinkedRepo(row)
 })
